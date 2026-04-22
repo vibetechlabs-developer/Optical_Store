@@ -1,0 +1,140 @@
+PRODUCT REQUIREMENTS DOCUMENT
+Optical Store ERP
+Epic 1: Multi-Store Architecture & Administration
+US-1.1: Branch Entity Management
+As a  Super Admin, I want to  manage store branch profiles (Create, Read, Update, Soft-Delete), so
+that the system hierarchy accurately reflects physical business locations.
+Acceptance Criteria:
+Must capture Branch Name, Address, Tax/GSTIN, Contact Number, and Operating Hours.
+When a branch is "Disabled" (soft-delete), it must immediately lock out local staff, hide the
+branch from the active POS branch-selector, but retain all historical financial/inventory data for
+global reporting.
+US-1.2: Role-Based Access Control (RBAC) Assignment
+As a  Super Admin, I want to  assign staff to specific roles (Manager, Sales, Optometrist, Admin)
+and map them to one or multiple branches, so that  data access is restricted on a strict need-to-
+know basis.
+US-1.3: Global Command Dashboard
+As a  Super Admin, I want to  view a consolidated, real-time dashboard tracking daily gross
+merchandise value (GMV), pending lab orders, and low-stock alerts across all active branches, so
+that I have a top-down view of daily operations.
+Epic 2: Unified Customer CRM
+US-2.1: Global Customer Search & Creation
+As Sales Staff, I want to  search for a customer using their primary phone number before creating a
+new profile, so that  we avoid duplicate database entries.
+Acceptance Criteria:
+Given  a phone number is entered, When  it matches an existing record from any branch, Then
+display the customer’s global purchase history and latest prescriptions.
+Edge Case:  If a duplicate is manually created, Super Admins must have a "Merge Accounts"
+utility to combine histories.• 
+• 
+• 
+• 
+US-2.2: Household Account Linking
+As a  Customer, I want to  link my dependents (e.g., children, spouse) under my primary profile, so
+that billing, loyalty points, and prescription tracking are centralized.
+US-2.3: Passwordless Authentication
+As a  Customer, I want to  verify my identity via OTP (SMS/WhatsApp) when accessing my records
+at a new branch, so that  my medical data cannot be accessed by impersonators.
+Epic 3: Clinical & Prescription (Rx) Management
+US-3.1: Standardized Rx Data Entry
+As an  Optometrist, I want to  input eye test parameters using standardized dropdowns and
+increments, so that  there is zero ambiguity for the lab.
+Acceptance Criteria:
+Fields must include SPH, CYL, Axis, ADD, PD, and Prism for both OD (Right) and OS (Left).
+SPH, CYL, and ADD fields must be restricted to 0.25 increments to prevent typographical
+errors.
+US-3.2: External Rx Ingestion
+As Sales Staff, I want to  attach a scanned PDF or photo of a third-party prescription to a
+customer's order, so that  we can legally process external prescriptions without requiring an in-
+house eye test.
+Epic 4: Order Fulfillment & Lab Kanban
+US-4.1: Dynamic Work Order Generation
+As Sales Staff, I want to  generate a lab work order that merges the selected Frame SKU, Lens
+SKU, and the active Rx into a single printable/digital ticket, so that  the lab has exact manufacturing
+specs.
+Acceptance Criteria:
+The system must validate that the chosen lens index (e.g., 1.50) is physically compatible with
+the customer's Rx severity before allowing the work order to be saved.• 
+• 
+• 
+US-4.2: Lab Status Tracking
+As a  Branch Manager, I want to  track active orders through a Kanban-style workflow (Placed →
+Sent to Lab → WIP → Quality Check → Ready for Pickup → Delivered), so that  I can give
+customers accurate updates.
+Acceptance Criteria:
+When  an order moves to "Ready for Pickup", Then  the system must automatically trigger a
+WhatsApp/SMS notification to the customer.
+Epic 5: Inventory & Warehousing
+US-5.1: Just-in-Time Inventory Deduction
+As an  Inventory Manager, I want  inventory to be conditionally reserved when an order is placed,
+and permanently deducted when the item is delivered, so that  physical stock matches system
+stock.
+US-5.2: Barcode/QR POS Integration
+As Sales Staff, I want to  scan an item's tag to automatically populate the POS cart with the correct
+SKU, Variant (Color/Size), and MRP, so that  checkout is fast and bypasses manual search errors.
+US-5.3: Automated Replenishment Alerts
+As an  Inventory Manager, I want to  set a "Minimum Par Level" for individual SKUs, so that  a daily
+report is generated for items requiring purchase orders.
+Epic 6: Inter-Branch Logistics
+US-6.1: Peer-to-Peer Transfer Workflow
+As a  Branch Manager, I want to  request stock from another branch, so that  I can fulfill immediate
+walk-in demand.
+Acceptance Criteria:
+The workflow must support specific states: Draft Request → Approved/Denied by Sender → In
+Transit → Received by Requester.
+US-6.2: Transit Accountability
+As a  Super Admin, I want  items marked "In Transit" to be deducted from the sending branch but 
+not yet  added to the receiving branch, so that  global inventory valuation is accurate and transit
+loss can be audited.• 
+• 
+Epic 7: Point of Sale (POS) & Billing
+US-7.1: Omnichannel Payment Processing
+As Sales Staff, I want  the POS to support split payments (e.g., partial Cash, partial UPI/Card) on a
+single invoice, so that  customers have payment flexibility.
+US-7.2: Offline-First Transaction Capability
+As Sales Staff, I want to  process basic sales even if the store loses internet connection, so that
+we don't lose revenue during outages.
+Acceptance Criteria:
+Offline sales must be cached locally in the browser/app.
+When  connection is restored, Then  local cache must automatically sync to the cloud database
+with conflict resolution (e.g., checking if the offline-sold item was simultaneously sold online).
+US-7.3: E-Invoicing & Compliance
+As a  Customer, I want to  receive a digital, tax-compliant invoice link via SMS, so that  I have a
+permanent record for health insurance claims.
+Epic 8: Loyalty & Retention
+US-8.1: Borderless Loyalty Wallet
+As a  Customer, I want  my accrued loyalty points to be tied to my global profile rather than a
+specific store, so that  I can redeem them anywhere.
+US-8.2: Automated Membership Pricing
+As Sales Staff, I want  the system to automatically calculate and apply a customer's specific tier
+discount (e.g., Gold = 10% off lenses) at checkout, so that  I don't have to manually override prices
+or memorize promotions.
+Epic 9: Scheduling & Appointments
+US-9.1: Self-Serve Booking Portal
+As a  Customer, I want to  view real-time availability for Optometrists at my preferred branch and
+book a slot online, so that  I avoid waiting rooms.
+US-9.2: No-Show Mitigation
+As a  Branch Manager, I want  the system to automatically remind patients 24 hours and 2 hours
+prior to their appointment, so that  our clinical staff's time is maximized.• 
+• 
+Epic 10: After-Sales & Repairs
+US-10.1: Repair Intake Logging
+As Sales Staff, I want to  create a repair ticket that allows me to upload a photo of the item's current
+state, so that  we are protected from liability if the customer claims we caused pre-existing damage.
+Epic 11: Analytics & BI (Business Intelligence)
+US-11.1: Granular P&L Reporting
+As a  Super Admin, I want to  generate Profit & Loss statements filtering by Branch, Product
+Category, or Date Range, so that  I can analyze margin health.
+Acceptance Criteria:
+Reports must be exportable to CSV/Excel for accounting software integration.
+US-11.2: Dead Stock Identification
+As an  Inventory Manager, I want  a report highlighting items with zero movement over the last
+90/180 days, so that  we can liquidate them via discounts and free up shelf space.
+Epic 12: Security & Compliance
+US-12.1: Immutable Audit Trails
+As a  Super Admin, I want  every Create, Update, or Delete action to be logged with a timestamp,
+User ID, and IP address, so that  internal theft, unauthorized discounts, or stock manipulation can
+be traced.
+US-12.2: Hard-Closed Financial Periods
+As an  Accountant, I want to  "lock" past months so that no historical invoices or inventory logs can
+be modified by anyone (including admins), so that  our tax filings remain structurally sound.• 
