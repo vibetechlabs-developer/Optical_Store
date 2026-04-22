@@ -117,7 +117,7 @@ export default function AppLayout({
         />
       )}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[var(--sidebar-width)] -translate-x-full flex-col border-r border-[color-mix(in_srgb,var(--c-border)_70%,transparent)] bg-[color-mix(in_srgb,var(--c-sidebar)_78%,transparent)] shadow-[inset_-1px_0_0_rgba(255,255,255,0.04),4px_0_48px_-12px_rgba(0,0,0,0.35)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 ease-out lg:translate-x-0 ${sidebarWidthClass} ${
+        className={`premium-sidebar fixed inset-y-0 left-0 z-40 flex w-[var(--sidebar-width)] -translate-x-full flex-col border-r border-[color-mix(in_srgb,var(--c-border)_70%,transparent)] backdrop-blur-2xl backdrop-saturate-150 transition-all duration-300 ease-out lg:translate-x-0 ${sidebarWidthClass} ${
           isMobileSidebarOpen ? "translate-x-0" : ""
         }`}
       >
